@@ -1,0 +1,531 @@
+import streamlit as st
+
+# --- НАСТРОЙКА СТРАНИЦЫ ---
+st.set_page_config(
+    page_title="Портфолио Харина Савелия",
+    page_icon="🏋️",
+    layout="centered"
+)
+
+# --- СТИЛИ ---
+st.markdown("""
+<style>
+    .stApp {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 0 !important;
+    }
+
+    .main > div {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .block-container {
+        padding-top: 0px !important;
+        padding-bottom: 10px !important;
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        max-width: 100% !important;
+    }
+
+    header {
+        background: transparent !important;
+        display: none !important;
+    }
+
+    .stApp > header {
+        display: none !important;
+    }
+
+    .stApp .main .block-container:first-child {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    footer {
+        display: none !important;
+    }
+
+    .stTabs [data-baseweb="tab-list"] {
+        gap: 8px;
+        background: transparent !important;
+    }
+
+    .stTabs [data-baseweb="tab"] {
+        background: rgba(255,255,255,0.5) !important;
+        border-radius: 10px !important;
+        padding: 8px 20px !important;
+    }
+
+    .stTabs [aria-selected="true"] {
+        background: rgba(255,255,255,0.9) !important;
+    }
+
+    .main-header {
+        text-align: center;
+        padding: 15px;
+        background: rgba(255,255,255,0.7);
+        border-radius: 15px;
+        margin-bottom: 15px;
+        margin-top: 0px;
+    }
+
+    .main-header h1 {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .main-header h3 {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .info-card {
+        background: rgba(255,255,255,0.85);
+        padding: 20px 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        margin: 5px 0 10px 0;
+    }
+
+    .info-card p {
+        margin: 8px 0 !important;
+        line-height: 1.6 !important;
+    }
+
+    .contact-info {
+        background: rgba(240, 244, 255, 0.9);
+        padding: 15px 20px;
+        border-radius: 10px;
+        border-left: 4px solid #4A90D9;
+        margin: 10px 0;
+    }
+
+    .instruction-box {
+        background: rgba(248, 249, 250, 0.9);
+        padding: 12px 18px;
+        border-radius: 10px;
+        border: 1px solid #e0e0e0;
+        margin: 8px 0;
+    }
+
+    .step {
+        background: #4A90D9;
+        color: white;
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        margin-right: 8px;
+    }
+
+    hr {
+        margin: 10px 0 !important;
+    }
+
+    .app-card {
+        background: rgba(255,255,255,0.85);
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        margin: 5px 0;
+        height: 100%;
+        border-left: none !important;
+    }
+
+    .stColumn {
+        border-right: 3px solid #aaaaaa !important;
+        padding-right: 20px !important;
+    }
+
+    .stColumn:last-child {
+        border-right: none !important;
+        padding-left: 20px !important;
+        padding-right: 0px !important;
+    }
+
+    .stColumn > div {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .highlight-box {
+        background: rgba(76, 175, 80, 0.1);
+        border-left: 4px solid #4CAF50;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+    }
+
+    .code-block {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 15px;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        margin: 10px 0;
+        overflow-x: auto;
+    }
+
+    .step-card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        margin: 10px 0;
+        border: 1px solid #e0e0e0;
+    }
+
+    .badge-dev {
+        background: #FF9800;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        display: inline-block;
+        margin-left: 10px;
+    }
+
+    .dev-card {
+        background: rgba(255, 152, 0, 0.1);
+        border: 2px dashed #FF9800;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 5px 0;
+    }
+
+    .dev-card h4 {
+        color: #FF9800;
+        margin: 0;
+    }
+
+    .dev-card p {
+        color: #666;
+        margin: 10px 0;
+    }
+
+    .progress-bar {
+        background: #e0e0e0;
+        border-radius: 10px;
+        height: 20px;
+        overflow: hidden;
+        margin: 10px 0;
+    }
+
+    .progress-fill {
+        background: #FF9800;
+        height: 100%;
+        width: 60%;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# --- ЗАГОЛОВОК ---
+st.markdown(
+    '<div class="main-header"><h1>🏋️ Портфолио</h1><h3>Харина Савелия</h3></div>',
+    unsafe_allow_html=True
+)
+
+# --- ВКЛАДКИ ---
+tab1, tab2, tab3 = st.tabs(["📄 Обо мне", "📦 Скачать приложения", "🚀 Как запустить"])
+
+# =====================================================
+# ВКЛАДКА 1: ОБО МНЕ
+# =====================================================
+with tab1:
+    st.markdown(
+        """
+        <div class="info-card">
+            <h3 style="margin-top: 0;">👋 Привет! Я Савелий</h3>
+            <p>
+                Меня зовут <strong>Харин Савелий</strong>, я студент группы <strong>ИС-944</strong>. 
+                Учусь на программиста и разрабатываю системы для учёта спортивных товаров.
+            </p>
+            <p>
+                Моя цель — создавать удобные и функциональные приложения для 
+                <strong>автоматизации учёта в спортивных магазинах</strong>. 
+                Я верю, что правильно организованный учёт — это основа успешного бизнеса.
+            </p>
+            <hr>
+            <p><strong>🎯 Чем я занимаюсь сейчас:</strong></p>
+            <p>
+                🎓 Учусь на <strong>2-м курсе</strong> по направлению <strong>"Информационные системы"</strong><br>
+                🏋️ Разрабатываю систему учёта спортивных товаров<br>
+                🐍 Пишу на <strong>Python</strong> и создаю интерфейсы<br>
+                📱 Адаптирую приложения для мобильных устройств
+            </p>
+            <hr>
+            <p><strong>💡 Мои проекты:</strong></p>
+            <p>
+                🏪 <strong>СпортТовары</strong> — система учёта для спортивного магазина<br>
+                📊 Управление товарами, поставками и продажами<br>
+                📈 Отчёты по остаткам и динамике продаж<br>
+                📱 Мобильное приложение для продавцов <span style="background: #FF9800; color: white; padding: 2px 10px; border-radius: 12px; font-size: 12px;">В разработке</span>
+            </p>
+            <hr>
+            <div class="contact-info">
+                <p style="margin: 0;"><strong>📬 Связь</strong></p>
+                <p style="margin: 5px 0 0 0;">
+                    Всегда открыт к сотрудничеству и обмену идеями!<br>
+                    Если хотите обсудить мой проект или предложить идею — пишите!
+                </p>
+                <p style="margin: 8px 0 0 0;">
+                    📞 <strong>Телефон:</strong> 8-913-283-19-15 &nbsp;&nbsp;|&nbsp;&nbsp; 
+                    📍 <strong>Адрес:</strong> г. Кемерово, ул. Терешковой, 35
+                </p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+# =====================================================
+# ВКЛАДКА 2: СКАЧАТЬ ПРИЛОЖЕНИЯ
+# =====================================================
+with tab2:
+    st.markdown("### 📦 Мои разработки")
+    st.markdown("Скачайте приложения для учёта спортивных товаров")
+
+    col_left, col_right = st.columns(2)
+
+    # ===== ЛЕВАЯ КОЛОНКА: EXE (Google Диск) =====
+    with col_left:
+        st.markdown('<div class="app-card">', unsafe_allow_html=True)
+        st.markdown("#### 💻 Десктопное приложение (EXE)")
+        st.markdown("""
+        **Система учёта спортивных товаров**  
+        Полноценное приложение для управления спортивным магазином.
+
+        **Функциональность:**
+        - 🏋️ Учёт товаров (спорт. инвентарь, одежда, обувь)
+        - 📦 Управление поставками
+        - 💰 Учёт продаж и доходов
+        - 📊 Отчёты по остаткам
+        - 🔍 Поиск и фильтрация товаров
+        """)
+
+        with st.expander("📖 Инструкция по установке EXE"):
+            st.markdown("""
+            <div class="instruction-box">
+                <p><span class="step">1</span> Нажмите кнопку "Скачать EXE" ниже</p>
+                <p><span class="step">2</span> Вы перейдёте на Google Диск</p>
+                <p><span class="step">3</span> Нажмите кнопку "Скачать" на странице Google Диска</p>
+                <p><span class="step">4</span> Распакуйте архив ZIP</p>
+                <p><span class="step">5</span> Запустите файл SportShopApp.exe</p>
+                <p><span class="step">6</span> Если появится предупреждение Windows — нажмите "Выполнить"</p>
+            </div>
+            """, unsafe_allow_html=True)
+
+        # ПРЯМАЯ ССЫЛКА НА СКАЧИВАНИЕ С GOOGLE ДИСКА
+        FILE_ID = "1KgMOrO0_dn0mTpeS6gO5aEOE6mzZT51g"
+        google_drive_url = f"https://drive.google.com/uc?export=download&id={FILE_ID}"
+
+        st.markdown(f"""
+        <a href="{google_drive_url}" target="_blank">
+            <button style="
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 12px 20px;
+                border: none;
+                border-radius: 10px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                width: 100%;
+                transition: transform 0.2s;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            "
+            onmouseover="this.style.transform='scale(1.02)'"
+            onmouseout="this.style.transform='scale(1)'"
+            >
+                📥 Скачать EXE (Google Диск)
+            </button>
+        </a>
+        <p style="text-align: center; font-size: 12px; color: #666; margin-top: 8px;">
+            🔒 Безопасная загрузка через Google Диск • Файл: SportShopApp.zip
+        </p>
+        """, unsafe_allow_html=True)
+
+        st.markdown('</div>', unsafe_allow_html=True)
+        # КНОПКА СКАЧИВАНИЯ EXE
+        try:
+            with open("static/SportTovary_Desktop.exe", "rb") as file:
+                st.download_button(
+                    label="📥 Скачать EXE (СпортТовары)",
+                    data=file,
+                    file_name="SportTovary_Desktop.exe",
+                    mime="application/octet-stream",
+                    use_container_width=True
+                )
+        except FileNotFoundError:
+            st.error("❌ Файл не найден! Проверьте наличие SportTovary_Desktop.exe в папке static")
+            st.download_button(
+                label="📥 Скачать EXE",
+                data="",
+                file_name="SportTovary_Desktop.exe",
+                mime="application/octet-stream",
+                disabled=True,
+                use_container_width=True
+            )
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    # ===== ПРАВАЯ КОЛОНКА: APK (В РАЗРАБОТКЕ) =====
+    with col_right:
+        st.markdown('<div class="app-card">', unsafe_allow_html=True)
+        st.markdown("#### 📱 Мобильное приложение (APK) <span class='badge-dev'>В разработке</span>",
+                    unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="dev-card">
+            <h4>🚧 В разработке</h4>
+            <p>Мобильное приложение для учёта спортивных товаров сейчас находится в стадии активной разработки.</p>
+            <div class="progress-bar">
+                <div class="progress-fill">60%</div>
+            </div>
+            <p style="font-size: 14px; color: #666;">Прогресс разработки: 60%</p>
+            <p style="font-size: 14px; color: #888; margin-top: 10px;">
+                🎯 Планируется к выпуску: <strong>Декабрь 2024</strong>
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        **Планируемая функциональность:**
+        - 📱 Просмотр каталога товаров
+        - 🔍 Быстрый поиск по каталогу
+        - 📊 Мониторинг остатков
+        - 💰 Учёт продаж на кассе
+        - 📈 Просмотр статистики
+        """)
+
+        with st.expander("📅 Статус разработки"):
+            st.markdown("""
+            ### ✅ Что уже сделано:
+            - Дизайн интерфейса
+            - Структура базы данных
+            - API для работы с товарами
+
+            ### 🔨 В процессе:
+            - Разработка мобильного интерфейса
+            - Интеграция с базой данных
+            - Тестирование функционала
+
+            ### 📋 В планах:
+            - Публикация в Google Play
+            - Добавление онлайн-оплаты
+            - Система уведомлений
+            """)
+
+        # КНОПКА СКАЧИВАНИЯ APK (ОТКЛЮЧЕНА)
+        st.warning("⚠️ Приложение находится в разработке. Скачивание временно недоступно.")
+
+        st.download_button(
+            label="📥 Скачать APK (скоро)",
+            data="",
+            file_name="sport_tovary.apk",
+            mime="application/vnd.android.package-archive",
+            disabled=True,
+            use_container_width=True
+        )
+        st.markdown('</div>', unsafe_allow_html=True)
+
+    st.info("💡 По вопросам сотрудничества: 8 800 555 35 55")
+
+# =====================================================
+# ВКЛАДКА 3: КАК ЗАПУСТИТЬ
+# =====================================================
+with tab3:
+    st.markdown("## 🚀 Как запустить это портфолио")
+
+    st.markdown("""
+    <div style="background: rgba(255,255,255,0.85); padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+        <h3>📋 Пошаговая инструкция</h3>
+        <p style="color: #666;">Следуйте этим шагам, чтобы запустить портфолио на своём компьютере</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("""
+        <div class="step-card">
+            <h4>🔧 Шаг 1: Установка Python</h4>
+            <ol>
+                <li>Перейдите на <a href="https://www.python.org/downloads/" target="_blank">python.org</a></li>
+                <li>Скачайте Python 3.8 или новее</li>
+                <li>При установке <strong>обязательно</strong> отметьте 
+                    <span style="background: #fff3cd; padding: 2px 6px; border-radius: 3px;">"Add Python to PATH"</span></li>
+                <li>После установки проверьте:
+                    <div class="code-block" style="font-size: 12px; margin-top: 5px;">
+                        python --version
+                    </div>
+                </li>
+            </ol>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="step-card">
+            <h4>📦 Шаг 2: Установка библиотек</h4>
+            <p>Откройте командную строку (cmd) и выполните:</p>
+            <div class="code-block">
+                pip install streamlit
+            </div>
+            <p style="margin-top: 10px;">Или установите все необходимые библиотеки:</p>
+            <div class="code-block">
+                pip install streamlit pandas matplotlib
+            </div>
+            <div class="highlight-box" style="margin-top: 10px;">
+                💡 <strong>Совет:</strong> Если pip не найден, переустановите Python с опцией "Add to PATH"
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("""
+        <div class="step-card">
+            <h4>💻 Шаг 3: Запуск приложения</h4>
+            <p><strong>Способ 1 — через командную строку:</strong></p>
+            <div class="code-block" style="font-size: 13px;">
+                cd C:\\\\путь\\\\к\\\\папке\\\\с\\\\файлом<br>
+                streamlit run app.py
+            </div>
+            <p style="margin-top: 10px;"><strong>Способ 2 — через VS Code:</strong></p>
+            <ol>
+                <li>Установите расширение Python</li>
+                <li>Откройте папку с проектом</li>
+                <li>Откройте файл <code>app.py</code></li>
+                <li>Нажмите кнопку "Run" ▶️ в правом верхнем углу</li>
+            </ol>
+            <p style="margin-top: 10px;"><strong>Способ 3 — через PowerShell:</strong></p>
+            <div class="code-block" style="font-size: 13px;">
+                python -m streamlit run app.py
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="step-card">
+            <h4>🌐 Шаг 4: После запуска</h4>
+            <p>В браузере автоматически откроется страница:</p>
+            <div style="background: #e8f5e9; padding: 10px; border-radius: 5px; text-align: center; font-size: 16px; border: 2px solid #4CAF50;">
+                <strong>http://localhost:8501</strong>
+            </div>
+            <div class="highlight-box" style="margin-top: 10px;">
+                🎉 <strong>Готово!</strong> Ваше портфолио запущено и работает!
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.success("💡 Если возникли проблемы — напишите мне! Буду рад помочь с запуском.")
